@@ -1,0 +1,10 @@
+{
+  "name": "tienda-virtual-libros",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Aplicación de tienda de libros con backend Laravel",
+  "scripts": {
+    "dev:api": "cd backend && php artisan serve",
+    "install:api": "cd backend && composer install"
+  }
+}

@@ -1,0 +1,24 @@
+# Android and IntelliJ local files
+.gradle/
+.idea/
+.kotlin/
+**/build/
+local.properties
+*.iml
+hs_err_pid*.log
+replay_pid*.log
+
+# Laravel secrets and generated dependencies
+backend/.env
+backend/.env.*
+!backend/.env.example
+backend/vendor/
+backend/storage/logs/*.log
+backend/storage/framework/cache/**
+backend/storage/framework/sessions/**
+backend/storage/framework/views/**
+backend/bootstrap/cache/*.php
+
+# Local MariaDB data created for the mobile app
+/mysql-local-data/
+/mysql-runtime-data/

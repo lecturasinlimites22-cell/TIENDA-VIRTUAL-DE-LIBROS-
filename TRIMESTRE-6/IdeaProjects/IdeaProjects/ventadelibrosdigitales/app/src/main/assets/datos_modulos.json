@@ -1,0 +1,1598 @@
+{
+  "autor": [
+    {
+      "id_autor": 1,
+      "nombre": "Gabriel Garcia Marquez"
+    },
+    {
+      "id_autor": 2,
+      "nombre": "Robert Kiyosaki"
+    },
+    {
+      "id_autor": 3,
+      "nombre": "Paulo Coelho"
+    },
+    {
+      "id_autor": 4,
+      "nombre": "Stephen King"
+    },
+    {
+      "id_autor": 5,
+      "nombre": "Mario Mendoza"
+    },
+    {
+      "id_autor": 6,
+      "nombre": "J.K. Rowling"
+    },
+    {
+      "id_autor": 7,
+      "nombre": "Isabel Allende"
+    },
+    {
+      "id_autor": 8,
+      "nombre": "Dan Brown"
+    },
+    {
+      "id_autor": 9,
+      "nombre": "Julio Verne"
+    },
+    {
+      "id_autor": 10,
+      "nombre": "J.R.R. Tolkien"
+    },
+    {
+      "id_autor": 11,
+      "nombre": "George Orwell"
+    },
+    {
+      "id_autor": 12,
+      "nombre": "Miguel de Cervantes"
+    },
+    {
+      "id_autor": 13,
+      "nombre": "Victor Hugo"
+    },
+    {
+      "id_autor": 14,
+      "nombre": "Arthur Conan Doyle"
+    },
+    {
+      "id_autor": 15,
+      "nombre": "Suzanne Collins"
+    },
+    {
+      "id_autor": 16,
+      "nombre": "Yuval Noah Harari"
+    },
+    {
+      "id_autor": 18,
+      "nombre": "Antoine de Saint-Exupéry"
+    },
+    {
+      "id_autor": 19,
+      "nombre": "Antoine de Saint-Exupéry"
+    }
+  ],
+  "categoria": [
+    {
+      "id_categoria": 1,
+      "nombre": "Novela",
+      "descripcion": "Libros narrativos"
+    },
+    {
+      "id_categoria": 2,
+      "nombre": "Tecnología",
+      "descripcion": "Libros técnicos"
+    },
+    {
+      "id_categoria": 3,
+      "nombre": "Historia",
+      "descripcion": "Libros históricos"
+    },
+    {
+      "id_categoria": 4,
+      "nombre": "Matemáticas",
+      "descripcion": "Libros académicos"
+    },
+    {
+      "id_categoria": 5,
+      "nombre": "Programación",
+      "descripcion": "Software"
+    },
+    {
+      "id_categoria": 6,
+      "nombre": "Ciencia",
+      "descripcion": "Investigación"
+    },
+    {
+      "id_categoria": 7,
+      "nombre": "Ficción",
+      "descripcion": "Libros ficticios"
+    },
+    {
+      "id_categoria": 8,
+      "nombre": "Arte",
+      "descripcion": "Diseño y dibujo"
+    },
+    {
+      "id_categoria": 9,
+      "nombre": "Economía",
+      "descripcion": "Finanzas"
+    },
+    {
+      "id_categoria": 10,
+      "nombre": "Administración",
+      "descripcion": "Empresas"
+    },
+    {
+      "id_categoria": 11,
+      "nombre": "Psicología",
+      "descripcion": "Comportamiento"
+    },
+    {
+      "id_categoria": 12,
+      "nombre": "Derecho",
+      "descripcion": "Leyes"
+    },
+    {
+      "id_categoria": 13,
+      "nombre": "Educación",
+      "descripcion": "Aprendizaje"
+    },
+    {
+      "id_categoria": 14,
+      "nombre": "Marketing",
+      "descripcion": "Publicidad"
+    },
+    {
+      "id_categoria": 15,
+      "nombre": "Idiomas",
+      "descripcion": "Lenguas extranjeras"
+    },
+    {
+      "id_categoria": 16,
+      "nombre": "Literatura",
+      "descripcion": "Obras clásicas"
+    },
+    {
+      "id_categoria": 17,
+      "nombre": "Literatura",
+      "descripcion": "infantil y juvenil"
+    }
+  ],
+  "cliente": [
+    {
+      "id_cliente": 1,
+      "nombre": "Juan Perez",
+      "telefono": "3001234567",
+      "direccion": "Bogotá",
+      "id_usuario": null
+    },
+    {
+      "id_cliente": 2,
+      "nombre": "Maria Lopez",
+      "telefono": "3109876543",
+      "direccion": "Medellín",
+      "id_usuario": null
+    },
+    {
+      "id_cliente": 3,
+      "nombre": "Carlos Ruiz",
+      "telefono": "3023333333",
+      "direccion": "Cali",
+      "id_usuario": null
+    },
+    {
+      "id_cliente": 4,
+      "nombre": "Laura Gomez",
+      "telefono": "3034444444",
+      "direccion": "Cartagena",
+      "id_usuario": null
+    },
+    {
+      "id_cliente": 5,
+      "nombre": "Andres Torres",
+      "telefono": "3045555555",
+      "direccion": "Barranquilla",
+      "id_usuario": null
+    },
+    {
+      "id_cliente": 6,
+      "nombre": "Sofia Ramirez",
+      "telefono": "3056666666",
+      "direccion": "Pereira",
+      "id_usuario": null
+    },
+    {
+      "id_cliente": 7,
+      "nombre": "Daniel Castro",
+      "telefono": "3067777777",
+      "direccion": "Manizales",
+      "id_usuario": null
+    },
+    {
+      "id_cliente": 8,
+      "nombre": "Paula Diaz",
+      "telefono": "3078888888",
+      "direccion": "Tunja",
+      "id_usuario": null
+    },
+    {
+      "id_cliente": 9,
+      "nombre": "Camila Rojas",
+      "telefono": "3089999999",
+      "direccion": "Ibagué",
+      "id_usuario": null
+    },
+    {
+      "id_cliente": 10,
+      "nombre": "David Herrera",
+      "telefono": "3091010101",
+      "direccion": "Cúcuta",
+      "id_usuario": null
+    },
+    {
+      "id_cliente": 11,
+      "nombre": "Natalia Silva",
+      "telefono": "3101111111",
+      "direccion": "Santa Marta",
+      "id_usuario": null
+    },
+    {
+      "id_cliente": 12,
+      "nombre": "Felipe Mora",
+      "telefono": "3112222222",
+      "direccion": "Villavicencio",
+      "id_usuario": null
+    },
+    {
+      "id_cliente": 13,
+      "nombre": "Sara Jimenez",
+      "telefono": "3123333333",
+      "direccion": "Armenia",
+      "id_usuario": null
+    },
+    {
+      "id_cliente": 14,
+      "nombre": "Kevin Martinez",
+      "telefono": "3134444444",
+      "direccion": "Neiva",
+      "id_usuario": null
+    },
+    {
+      "id_cliente": 15,
+      "nombre": "Valentina Cruz",
+      "telefono": "3145555555",
+      "direccion": "Pasto",
+      "id_usuario": null
+    },
+    {
+      "id_cliente": 16,
+      "nombre": "Mateo Vargas",
+      "telefono": "3156666666",
+      "direccion": "Popayán",
+      "id_usuario": null
+    },
+    {
+      "id_cliente": 22,
+      "nombre": "Admin Libreria",
+      "telefono": "3000000001",
+      "direccion": "Bogota",
+      "id_usuario": 1
+    },
+    {
+      "id_cliente": 23,
+      "nombre": "user2",
+      "telefono": null,
+      "direccion": null,
+      "id_usuario": 2
+    },
+    {
+      "id_cliente": 24,
+      "nombre": "user3",
+      "telefono": null,
+      "direccion": null,
+      "id_usuario": 3
+    },
+    {
+      "id_cliente": 25,
+      "nombre": "user4",
+      "telefono": null,
+      "direccion": null,
+      "id_usuario": 4
+    },
+    {
+      "id_cliente": 26,
+      "nombre": "user5",
+      "telefono": null,
+      "direccion": null,
+      "id_usuario": 5
+    },
+    {
+      "id_cliente": 27,
+      "nombre": "user6",
+      "telefono": null,
+      "direccion": null,
+      "id_usuario": 6
+    },
+    {
+      "id_cliente": 28,
+      "nombre": "user7",
+      "telefono": null,
+      "direccion": null,
+      "id_usuario": 7
+    },
+    {
+      "id_cliente": 29,
+      "nombre": "user8",
+      "telefono": null,
+      "direccion": null,
+      "id_usuario": 8
+    },
+    {
+      "id_cliente": 30,
+      "nombre": "user9",
+      "telefono": null,
+      "direccion": null,
+      "id_usuario": 9
+    },
+    {
+      "id_cliente": 31,
+      "nombre": "user10",
+      "telefono": null,
+      "direccion": null,
+      "id_usuario": 10
+    },
+    {
+      "id_cliente": 32,
+      "nombre": "user11",
+      "telefono": null,
+      "direccion": null,
+      "id_usuario": 11
+    },
+    {
+      "id_cliente": 33,
+      "nombre": "user12",
+      "telefono": null,
+      "direccion": null,
+      "id_usuario": 12
+    },
+    {
+      "id_cliente": 34,
+      "nombre": "user13",
+      "telefono": null,
+      "direccion": null,
+      "id_usuario": 13
+    },
+    {
+      "id_cliente": 35,
+      "nombre": "user14",
+      "telefono": null,
+      "direccion": null,
+      "id_usuario": 14
+    },
+    {
+      "id_cliente": 36,
+      "nombre": "user15",
+      "telefono": null,
+      "direccion": null,
+      "id_usuario": 15
+    },
+    {
+      "id_cliente": 37,
+      "nombre": "user16",
+      "telefono": null,
+      "direccion": null,
+      "id_usuario": 16
+    },
+    {
+      "id_cliente": 38,
+      "nombre": "david",
+      "telefono": "3125712998",
+      "direccion": "BOGOTA D. C.",
+      "id_usuario": 25
+    },
+    {
+      "id_cliente": 39,
+      "nombre": "benavidesjonathan95",
+      "telefono": null,
+      "direccion": null,
+      "id_usuario": 27
+    },
+    {
+      "id_cliente": 40,
+      "nombre": "usuario",
+      "telefono": null,
+      "direccion": null,
+      "id_usuario": 28
+    },
+    {
+      "id_cliente": 41,
+      "nombre": "demo.usuario",
+      "telefono": null,
+      "direccion": null,
+      "id_usuario": 30
+    },
+    {
+      "id_cliente": 42,
+      "nombre": "admin.libreria",
+      "telefono": null,
+      "direccion": null,
+      "id_usuario": 31
+    }
+  ],
+  "detalle_venta": [
+    {
+      "id_detalle": 1,
+      "id_venta": 1,
+      "id_libro": 1,
+      "cantidad": 1,
+      "precio_unitario": "50000.00"
+    },
+    {
+      "id_detalle": 2,
+      "id_venta": 2,
+      "id_libro": 2,
+      "cantidad": 1,
+      "precio_unitario": "40000.00"
+    },
+    {
+      "id_detalle": 3,
+      "id_venta": 3,
+      "id_libro": 3,
+      "cantidad": 2,
+      "precio_unitario": "35000.00"
+    },
+    {
+      "id_detalle": 4,
+      "id_venta": 4,
+      "id_libro": 4,
+      "cantidad": 1,
+      "precio_unitario": "45000.00"
+    },
+    {
+      "id_detalle": 5,
+      "id_venta": 5,
+      "id_libro": 5,
+      "cantidad": 1,
+      "precio_unitario": "80000.00"
+    },
+    {
+      "id_detalle": 6,
+      "id_venta": 6,
+      "id_libro": 6,
+      "cantidad": 1,
+      "precio_unitario": "55000.00"
+    },
+    {
+      "id_detalle": 7,
+      "id_venta": 7,
+      "id_libro": 7,
+      "cantidad": 1,
+      "precio_unitario": "30000.00"
+    },
+    {
+      "id_detalle": 8,
+      "id_venta": 8,
+      "id_libro": 8,
+      "cantidad": 1,
+      "precio_unitario": "90000.00"
+    },
+    {
+      "id_detalle": 9,
+      "id_venta": 9,
+      "id_libro": 9,
+      "cantidad": 2,
+      "precio_unitario": "37500.00"
+    },
+    {
+      "id_detalle": 10,
+      "id_venta": 10,
+      "id_libro": 10,
+      "cantidad": 1,
+      "precio_unitario": "65000.00"
+    },
+    {
+      "id_detalle": 11,
+      "id_venta": 11,
+      "id_libro": 11,
+      "cantidad": 1,
+      "precio_unitario": "48000.00"
+    },
+    {
+      "id_detalle": 12,
+      "id_venta": 12,
+      "id_libro": 12,
+      "cantidad": 1,
+      "precio_unitario": "72000.00"
+    },
+    {
+      "id_detalle": 13,
+      "id_venta": 13,
+      "id_libro": 13,
+      "cantidad": 1,
+      "precio_unitario": "58000.00"
+    },
+    {
+      "id_detalle": 14,
+      "id_venta": 14,
+      "id_libro": 14,
+      "cantidad": 1,
+      "precio_unitario": "62000.00"
+    },
+    {
+      "id_detalle": 15,
+      "id_venta": 15,
+      "id_libro": 15,
+      "cantidad": 1,
+      "precio_unitario": "53000.00"
+    },
+    {
+      "id_detalle": 16,
+      "id_venta": 16,
+      "id_libro": 16,
+      "cantidad": 1,
+      "precio_unitario": "90000.00"
+    },
+    {
+      "id_detalle": 17,
+      "id_venta": 22,
+      "id_libro": 19,
+      "cantidad": 1,
+      "precio_unitario": "90000.00"
+    },
+    {
+      "id_detalle": 18,
+      "id_venta": 23,
+      "id_libro": 1,
+      "cantidad": 1,
+      "precio_unitario": "25000.00"
+    },
+    {
+      "id_detalle": 19,
+      "id_venta": 22,
+      "id_libro": 19,
+      "cantidad": 1,
+      "precio_unitario": "90000.00"
+    }
+  ],
+  "editorial": [
+    {
+      "id_editorial": 1,
+      "nombre": "Planeta",
+      "pais": "España"
+    },
+    {
+      "id_editorial": 2,
+      "nombre": "Pearson",
+      "pais": "USA"
+    },
+    {
+      "id_editorial": 3,
+      "nombre": "Norma",
+      "pais": "Colombia"
+    },
+    {
+      "id_editorial": 4,
+      "nombre": "Santillana",
+      "pais": "Colombia"
+    },
+    {
+      "id_editorial": 5,
+      "nombre": "Alfaomega",
+      "pais": "México"
+    },
+    {
+      "id_editorial": 6,
+      "nombre": "McGraw Hill",
+      "pais": "USA"
+    },
+    {
+      "id_editorial": 7,
+      "nombre": "Panamericana",
+      "pais": "Colombia"
+    },
+    {
+      "id_editorial": 8,
+      "nombre": "Anaya",
+      "pais": "España"
+    },
+    {
+      "id_editorial": 9,
+      "nombre": "Oxford",
+      "pais": "Reino Unido"
+    },
+    {
+      "id_editorial": 10,
+      "nombre": "Cambridge",
+      "pais": "Reino Unido"
+    },
+    {
+      "id_editorial": 11,
+      "nombre": "ECOE",
+      "pais": "Colombia"
+    },
+    {
+      "id_editorial": 12,
+      "nombre": "Minotauro",
+      "pais": "Argentina"
+    },
+    {
+      "id_editorial": 13,
+      "nombre": "Debolsillo",
+      "pais": "España"
+    },
+    {
+      "id_editorial": 14,
+      "nombre": "Kapelusz",
+      "pais": "Argentina"
+    },
+    {
+      "id_editorial": 15,
+      "nombre": "Larousse",
+      "pais": "Francia"
+    },
+    {
+      "id_editorial": 16,
+      "nombre": "Penguin Random House",
+      "pais": "Estados Unidos"
+    }
+  ],
+  "empleado": [
+    {
+      "id_empleado": 1,
+      "nombre": "Carlos",
+      "apellido": "Gomez",
+      "telefono": "3201111111",
+      "cargo": "Administrador",
+      "id_usuario": 1
+    },
+    {
+      "id_empleado": 2,
+      "nombre": "Luis",
+      "apellido": "Torres",
+      "telefono": "3202222222",
+      "cargo": "Vendedor",
+      "id_usuario": 2
+    },
+    {
+      "id_empleado": 3,
+      "nombre": "Camila",
+      "apellido": "Rojas",
+      "telefono": "3203333333",
+      "cargo": "Vendedor",
+      "id_usuario": 3
+    },
+    {
+      "id_empleado": 4,
+      "nombre": "Andres",
+      "apellido": "Perez",
+      "telefono": "3204444444",
+      "cargo": "Cajero",
+      "id_usuario": 4
+    },
+    {
+      "id_empleado": 5,
+      "nombre": "Sofia",
+      "apellido": "Lopez",
+      "telefono": "3205555555",
+      "cargo": "Supervisor",
+      "id_usuario": 5
+    },
+    {
+      "id_empleado": 6,
+      "nombre": "Daniel",
+      "apellido": "Martinez",
+      "telefono": "3206666666",
+      "cargo": "Administrador",
+      "id_usuario": 6
+    },
+    {
+      "id_empleado": 7,
+      "nombre": "Laura",
+      "apellido": "Ramirez",
+      "telefono": "3207777777",
+      "cargo": "Vendedor",
+      "id_usuario": 7
+    },
+    {
+      "id_empleado": 8,
+      "nombre": "Paula",
+      "apellido": "Diaz",
+      "telefono": "3208888888",
+      "cargo": "Cajero",
+      "id_usuario": 8
+    },
+    {
+      "id_empleado": 9,
+      "nombre": "David",
+      "apellido": "Silva",
+      "telefono": "3209999999",
+      "cargo": "Supervisor",
+      "id_usuario": 9
+    },
+    {
+      "id_empleado": 10,
+      "nombre": "Natalia",
+      "apellido": "Castro",
+      "telefono": "3210000000",
+      "cargo": "Administrador",
+      "id_usuario": 10
+    },
+    {
+      "id_empleado": 11,
+      "nombre": "Kevin",
+      "apellido": "Mora",
+      "telefono": "3211111111",
+      "cargo": "Vendedor",
+      "id_usuario": 11
+    },
+    {
+      "id_empleado": 12,
+      "nombre": "Valentina",
+      "apellido": "Jimenez",
+      "telefono": "3212222222",
+      "cargo": "Cajero",
+      "id_usuario": 12
+    },
+    {
+      "id_empleado": 13,
+      "nombre": "Felipe",
+      "apellido": "Ruiz",
+      "telefono": "3213333333",
+      "cargo": "Supervisor",
+      "id_usuario": 13
+    },
+    {
+      "id_empleado": 14,
+      "nombre": "Sara",
+      "apellido": "Herrera",
+      "telefono": "3214444444",
+      "cargo": "Administrador",
+      "id_usuario": 14
+    },
+    {
+      "id_empleado": 15,
+      "nombre": "Mateo",
+      "apellido": "Cruz",
+      "telefono": "3215555555",
+      "cargo": "Vendedor",
+      "id_usuario": 15
+    },
+    {
+      "id_empleado": 16,
+      "nombre": "Julian",
+      "apellido": "Vargas",
+      "telefono": "3216666666",
+      "cargo": "Cajero",
+      "id_usuario": 16
+    }
+  ],
+  "libro": [
+    {
+      "id_libro": 1,
+      "titulo": "Cien años de soledad",
+      "precio": "50000.00",
+      "stock": 10,
+      "id_categoria": 1,
+      "id_editorial": 1
+    },
+    {
+      "id_libro": 2,
+      "titulo": "Padre Rico Padre Pobre",
+      "precio": "40000.00",
+      "stock": 15,
+      "id_categoria": 9,
+      "id_editorial": 2
+    },
+    {
+      "id_libro": 3,
+      "titulo": "El Alquimista",
+      "precio": "45000.00",
+      "stock": 12,
+      "id_categoria": 1,
+      "id_editorial": 3
+    },
+    {
+      "id_libro": 4,
+      "titulo": "It",
+      "precio": "70000.00",
+      "stock": 8,
+      "id_categoria": 7,
+      "id_editorial": 4
+    },
+    {
+      "id_libro": 5,
+      "titulo": "Satanás",
+      "precio": "55000.00",
+      "stock": 10,
+      "id_categoria": 1,
+      "id_editorial": 5
+    },
+    {
+      "id_libro": 6,
+      "titulo": "Harry Potter y la Piedra Filosofal",
+      "precio": "80000.00",
+      "stock": 7,
+      "id_categoria": 7,
+      "id_editorial": 6
+    },
+    {
+      "id_libro": 7,
+      "titulo": "La Casa de los Espíritus",
+      "precio": "60000.00",
+      "stock": 9,
+      "id_categoria": 1,
+      "id_editorial": 7
+    },
+    {
+      "id_libro": 8,
+      "titulo": "Código Da Vinci",
+      "precio": "65000.00",
+      "stock": 11,
+      "id_categoria": 7,
+      "id_editorial": 8
+    },
+    {
+      "id_libro": 9,
+      "titulo": "Viaje al Centro de la Tierra",
+      "precio": "35000.00",
+      "stock": 13,
+      "id_categoria": 16,
+      "id_editorial": 9
+    },
+    {
+      "id_libro": 10,
+      "titulo": "El Señor de los Anillos",
+      "precio": "90000.00",
+      "stock": 5,
+      "id_categoria": 7,
+      "id_editorial": 10
+    },
+    {
+      "id_libro": 11,
+      "titulo": "1984",
+      "precio": "42000.00",
+      "stock": 14,
+      "id_categoria": 7,
+      "id_editorial": 11
+    },
+    {
+      "id_libro": 12,
+      "titulo": "Don Quijote de la Mancha",
+      "precio": "50000.00",
+      "stock": 6,
+      "id_categoria": 16,
+      "id_editorial": 12
+    },
+    {
+      "id_libro": 13,
+      "titulo": "Los Miserables",
+      "precio": "47000.00",
+      "stock": 8,
+      "id_categoria": 16,
+      "id_editorial": 13
+    },
+    {
+      "id_libro": 14,
+      "titulo": "Sherlock Holmes",
+      "precio": "52000.00",
+      "stock": 9,
+      "id_categoria": 16,
+      "id_editorial": 14
+    },
+    {
+      "id_libro": 15,
+      "titulo": "Los Juegos del Hambre",
+      "precio": "58000.00",
+      "stock": 10,
+      "id_categoria": 7,
+      "id_editorial": 15
+    },
+    {
+      "id_libro": 16,
+      "titulo": "Sapiens",
+      "precio": "75000.00",
+      "stock": 7,
+      "id_categoria": 3,
+      "id_editorial": 16
+    },
+    {
+      "id_libro": 18,
+      "titulo": "El principito",
+      "precio": "75000.00",
+      "stock": 10,
+      "id_categoria": 13,
+      "id_editorial": 8
+    },
+    {
+      "id_libro": 19,
+      "titulo": "Arduino",
+      "precio": "50.00",
+      "stock": 10,
+      "id_categoria": 2,
+      "id_editorial": 12
+    },
+    {
+      "id_libro": 22,
+      "titulo": "El principito",
+      "precio": "75000.00",
+      "stock": 10,
+      "id_categoria": null,
+      "id_editorial": null
+    }
+  ],
+  "libro_autor": [
+    {
+      "id_libro": 1,
+      "id_autor": 1
+    },
+    {
+      "id_libro": 2,
+      "id_autor": 2
+    },
+    {
+      "id_libro": 3,
+      "id_autor": 3
+    },
+    {
+      "id_libro": 4,
+      "id_autor": 4
+    },
+    {
+      "id_libro": 5,
+      "id_autor": 5
+    },
+    {
+      "id_libro": 6,
+      "id_autor": 6
+    },
+    {
+      "id_libro": 7,
+      "id_autor": 7
+    },
+    {
+      "id_libro": 8,
+      "id_autor": 8
+    },
+    {
+      "id_libro": 9,
+      "id_autor": 9
+    },
+    {
+      "id_libro": 10,
+      "id_autor": 10
+    },
+    {
+      "id_libro": 11,
+      "id_autor": 11
+    },
+    {
+      "id_libro": 12,
+      "id_autor": 12
+    },
+    {
+      "id_libro": 13,
+      "id_autor": 13
+    },
+    {
+      "id_libro": 14,
+      "id_autor": 14
+    },
+    {
+      "id_libro": 15,
+      "id_autor": 15
+    },
+    {
+      "id_libro": 16,
+      "id_autor": 16
+    },
+    {
+      "id_libro": 22,
+      "id_autor": 19
+    }
+  ],
+  "metodo_pago": [
+    {
+      "id_metodo_pago": 1,
+      "nombre": "Efectivo"
+    },
+    {
+      "id_metodo_pago": 2,
+      "nombre": "Tarjeta"
+    },
+    {
+      "id_metodo_pago": 3,
+      "nombre": "Nequi"
+    },
+    {
+      "id_metodo_pago": 4,
+      "nombre": "Daviplata"
+    },
+    {
+      "id_metodo_pago": 5,
+      "nombre": "Transferencia"
+    },
+    {
+      "id_metodo_pago": 6,
+      "nombre": "PayPal"
+    },
+    {
+      "id_metodo_pago": 7,
+      "nombre": "PSE"
+    },
+    {
+      "id_metodo_pago": 8,
+      "nombre": "PayPal"
+    },
+    {
+      "id_metodo_pago": 9,
+      "nombre": "Transferencia"
+    },
+    {
+      "id_metodo_pago": 10,
+      "nombre": "PSE"
+    },
+    {
+      "id_metodo_pago": 11,
+      "nombre": "Nequi"
+    },
+    {
+      "id_metodo_pago": 12,
+      "nombre": "Consignación"
+    },
+    {
+      "id_metodo_pago": 13,
+      "nombre": "Tarjeta"
+    },
+    {
+      "id_metodo_pago": 14,
+      "nombre": "Apple Pay"
+    },
+    {
+      "id_metodo_pago": 15,
+      "nombre": "Google Pay"
+    },
+    {
+      "id_metodo_pago": 16,
+      "nombre": "Mercado Pago"
+    }
+  ],
+  "pago": [
+    {
+      "id_pago": 1,
+      "id_venta": 1,
+      "id_metodo_pago": 3,
+      "monto": "5000000.00",
+      "fecha_pago": "2026-08-21T00:43:09.000Z"
+    },
+    {
+      "id_pago": 2,
+      "id_venta": 2,
+      "id_metodo_pago": 2,
+      "monto": "60000.00",
+      "fecha_pago": "2026-08-20T19:43:09.000Z"
+    },
+    {
+      "id_pago": 3,
+      "id_venta": 3,
+      "id_metodo_pago": 3,
+      "monto": "70000.00",
+      "fecha_pago": "2026-08-20T19:43:09.000Z"
+    },
+    {
+      "id_pago": 4,
+      "id_venta": 4,
+      "id_metodo_pago": 4,
+      "monto": "45000.00",
+      "fecha_pago": "2026-08-20T19:43:09.000Z"
+    },
+    {
+      "id_pago": 5,
+      "id_venta": 5,
+      "id_metodo_pago": 5,
+      "monto": "80000.00",
+      "fecha_pago": "2026-08-20T19:43:09.000Z"
+    },
+    {
+      "id_pago": 6,
+      "id_venta": 6,
+      "id_metodo_pago": 6,
+      "monto": "55000.00",
+      "fecha_pago": "2026-08-20T19:43:09.000Z"
+    },
+    {
+      "id_pago": 7,
+      "id_venta": 7,
+      "id_metodo_pago": 7,
+      "monto": "30000.00",
+      "fecha_pago": "2026-08-20T19:43:09.000Z"
+    },
+    {
+      "id_pago": 8,
+      "id_venta": 8,
+      "id_metodo_pago": 4,
+      "monto": "9000000.00",
+      "fecha_pago": "2026-08-21T00:43:09.000Z"
+    },
+    {
+      "id_pago": 9,
+      "id_venta": 9,
+      "id_metodo_pago": 9,
+      "monto": "75000.00",
+      "fecha_pago": "2026-08-20T19:43:09.000Z"
+    },
+    {
+      "id_pago": 10,
+      "id_venta": 10,
+      "id_metodo_pago": 10,
+      "monto": "65000.00",
+      "fecha_pago": "2026-08-20T19:43:09.000Z"
+    },
+    {
+      "id_pago": 11,
+      "id_venta": 11,
+      "id_metodo_pago": 14,
+      "monto": "4800000.00",
+      "fecha_pago": "2026-08-21T00:43:09.000Z"
+    },
+    {
+      "id_pago": 12,
+      "id_venta": 12,
+      "id_metodo_pago": 12,
+      "monto": "72000.00",
+      "fecha_pago": "2026-08-20T19:43:09.000Z"
+    },
+    {
+      "id_pago": 13,
+      "id_venta": 13,
+      "id_metodo_pago": 13,
+      "monto": "58000.00",
+      "fecha_pago": "2026-08-20T19:43:09.000Z"
+    },
+    {
+      "id_pago": 14,
+      "id_venta": 14,
+      "id_metodo_pago": 14,
+      "monto": "62000.00",
+      "fecha_pago": "2026-08-20T19:43:09.000Z"
+    },
+    {
+      "id_pago": 15,
+      "id_venta": 15,
+      "id_metodo_pago": 15,
+      "monto": "53000.00",
+      "fecha_pago": "2026-08-20T19:43:09.000Z"
+    },
+    {
+      "id_pago": 16,
+      "id_venta": 16,
+      "id_metodo_pago": 16,
+      "monto": "90000.00",
+      "fecha_pago": "2026-08-20T19:43:09.000Z"
+    },
+    {
+      "id_pago": 18,
+      "id_venta": 22,
+      "id_metodo_pago": 1,
+      "monto": "90000.00",
+      "fecha_pago": "2026-09-15T19:55:34.000Z"
+    }
+  ],
+  "rol": [
+    {
+      "id_rol": 1,
+      "nombre": "Administrador",
+      "descripcion": "Control total"
+    },
+    {
+      "id_rol": 2,
+      "nombre": "Usuario",
+      "descripcion": "Comprador"
+    },
+    {
+      "id_rol": 12,
+      "nombre": "usuario",
+      "descripcion": "comprador"
+    },
+    {
+      "id_rol": 13,
+      "nombre": "usuario1",
+      "descripcion": "comprador"
+    },
+    {
+      "id_rol": 14,
+      "nombre": "usuario",
+      "descripcion": "comprador"
+    },
+    {
+      "id_rol": 15,
+      "nombre": "usuario",
+      "descripcion": "comprador"
+    }
+  ],
+  "rol_usuario": [
+    {
+      "id_rol": 1,
+      "id_usuario": 1
+    },
+    {
+      "id_rol": 1,
+      "id_usuario": 31
+    },
+    {
+      "id_rol": 2,
+      "id_usuario": 2
+    },
+    {
+      "id_rol": 2,
+      "id_usuario": 3
+    },
+    {
+      "id_rol": 2,
+      "id_usuario": 4
+    },
+    {
+      "id_rol": 2,
+      "id_usuario": 5
+    },
+    {
+      "id_rol": 2,
+      "id_usuario": 6
+    },
+    {
+      "id_rol": 2,
+      "id_usuario": 7
+    },
+    {
+      "id_rol": 2,
+      "id_usuario": 8
+    },
+    {
+      "id_rol": 2,
+      "id_usuario": 9
+    },
+    {
+      "id_rol": 2,
+      "id_usuario": 10
+    },
+    {
+      "id_rol": 2,
+      "id_usuario": 11
+    },
+    {
+      "id_rol": 2,
+      "id_usuario": 12
+    },
+    {
+      "id_rol": 2,
+      "id_usuario": 13
+    },
+    {
+      "id_rol": 2,
+      "id_usuario": 14
+    },
+    {
+      "id_rol": 2,
+      "id_usuario": 15
+    },
+    {
+      "id_rol": 2,
+      "id_usuario": 16
+    },
+    {
+      "id_rol": 2,
+      "id_usuario": 25
+    },
+    {
+      "id_rol": 2,
+      "id_usuario": 27
+    },
+    {
+      "id_rol": 2,
+      "id_usuario": 28
+    },
+    {
+      "id_rol": 2,
+      "id_usuario": 30
+    }
+  ],
+  "usuario": [
+    {
+      "id_usuario": 1,
+      "username": "admin",
+      "correo": "admin@gmail.com",
+      "nombre": "Admin Libreria",
+      "telefono": "3000000001",
+      "direccion": "Bogota"
+    },
+    {
+      "id_usuario": 2,
+      "username": "user2",
+      "correo": "user2@gmail.com",
+      "nombre": null,
+      "telefono": null,
+      "direccion": null
+    },
+    {
+      "id_usuario": 3,
+      "username": "user3",
+      "correo": "user3@gmail.com",
+      "nombre": null,
+      "telefono": null,
+      "direccion": null
+    },
+    {
+      "id_usuario": 4,
+      "username": "user4",
+      "correo": "user4@gmail.com",
+      "nombre": null,
+      "telefono": null,
+      "direccion": null
+    },
+    {
+      "id_usuario": 5,
+      "username": "user5",
+      "correo": "user5@gmail.com",
+      "nombre": null,
+      "telefono": null,
+      "direccion": null
+    },
+    {
+      "id_usuario": 6,
+      "username": "user6",
+      "correo": "user6@gmail.com",
+      "nombre": null,
+      "telefono": null,
+      "direccion": null
+    },
+    {
+      "id_usuario": 7,
+      "username": "user7",
+      "correo": "user7@gmail.com",
+      "nombre": null,
+      "telefono": null,
+      "direccion": null
+    },
+    {
+      "id_usuario": 8,
+      "username": "user8",
+      "correo": "user8@gmail.com",
+      "nombre": null,
+      "telefono": null,
+      "direccion": null
+    },
+    {
+      "id_usuario": 9,
+      "username": "user9",
+      "correo": "user9@gmail.com",
+      "nombre": null,
+      "telefono": null,
+      "direccion": null
+    },
+    {
+      "id_usuario": 10,
+      "username": "user10",
+      "correo": "user10@gmail.com",
+      "nombre": null,
+      "telefono": null,
+      "direccion": null
+    },
+    {
+      "id_usuario": 11,
+      "username": "user11",
+      "correo": "user11@gmail.com",
+      "nombre": null,
+      "telefono": null,
+      "direccion": null
+    },
+    {
+      "id_usuario": 12,
+      "username": "user12",
+      "correo": "user12@gmail.com",
+      "nombre": null,
+      "telefono": null,
+      "direccion": null
+    },
+    {
+      "id_usuario": 13,
+      "username": "user13",
+      "correo": "user13@gmail.com",
+      "nombre": null,
+      "telefono": null,
+      "direccion": null
+    },
+    {
+      "id_usuario": 14,
+      "username": "user14",
+      "correo": "user14@gmail.com",
+      "nombre": null,
+      "telefono": null,
+      "direccion": null
+    },
+    {
+      "id_usuario": 15,
+      "username": "user15",
+      "correo": "user15@gmail.com",
+      "nombre": null,
+      "telefono": null,
+      "direccion": null
+    },
+    {
+      "id_usuario": 16,
+      "username": "user16",
+      "correo": "user16@gmail.com",
+      "nombre": null,
+      "telefono": null,
+      "direccion": null
+    },
+    {
+      "id_usuario": 25,
+      "username": "david",
+      "correo": "benavidesjonathan95@gmail.com",
+      "nombre": "david",
+      "telefono": "3125712998",
+      "direccion": "BOGOTA D. C."
+    },
+    {
+      "id_usuario": 27,
+      "username": "benavidesjonathan95",
+      "correo": "benavidesjonathan95@gmail.com",
+      "nombre": null,
+      "telefono": null,
+      "direccion": null
+    },
+    {
+      "id_usuario": 28,
+      "username": "usuario",
+      "correo": "usuario@correo.com",
+      "nombre": null,
+      "telefono": null,
+      "direccion": null
+    },
+    {
+      "id_usuario": 30,
+      "username": "demo.usuario",
+      "correo": "demo.usuario@correo.com",
+      "nombre": null,
+      "telefono": null,
+      "direccion": null
+    },
+    {
+      "id_usuario": 31,
+      "username": "admin.libreria",
+      "correo": "admin.libreria@correo.com",
+      "nombre": null,
+      "telefono": null,
+      "direccion": null
+    }
+  ],
+  "venta": [
+    {
+      "id_venta": 1,
+      "id_cliente": 1,
+      "id_empleado": 1,
+      "fecha": "2026-08-20T19:43:09.000Z",
+      "total": "50000.00"
+    },
+    {
+      "id_venta": 2,
+      "id_cliente": 2,
+      "id_empleado": 2,
+      "fecha": "2026-08-20T19:43:09.000Z",
+      "total": "60000.00"
+    },
+    {
+      "id_venta": 3,
+      "id_cliente": 3,
+      "id_empleado": 3,
+      "fecha": "2026-08-20T19:43:09.000Z",
+      "total": "70000.00"
+    },
+    {
+      "id_venta": 4,
+      "id_cliente": 4,
+      "id_empleado": 4,
+      "fecha": "2026-08-20T19:43:09.000Z",
+      "total": "45000.00"
+    },
+    {
+      "id_venta": 5,
+      "id_cliente": 5,
+      "id_empleado": 5,
+      "fecha": "2026-08-20T19:43:09.000Z",
+      "total": "80000.00"
+    },
+    {
+      "id_venta": 6,
+      "id_cliente": 6,
+      "id_empleado": 6,
+      "fecha": "2026-08-20T19:43:09.000Z",
+      "total": "55000.00"
+    },
+    {
+      "id_venta": 7,
+      "id_cliente": 7,
+      "id_empleado": 7,
+      "fecha": "2026-08-20T19:43:09.000Z",
+      "total": "30000.00"
+    },
+    {
+      "id_venta": 8,
+      "id_cliente": 8,
+      "id_empleado": 8,
+      "fecha": "2026-08-20T19:43:09.000Z",
+      "total": "90000.00"
+    },
+    {
+      "id_venta": 9,
+      "id_cliente": 9,
+      "id_empleado": 9,
+      "fecha": "2026-08-20T19:43:09.000Z",
+      "total": "75000.00"
+    },
+    {
+      "id_venta": 10,
+      "id_cliente": 10,
+      "id_empleado": 10,
+      "fecha": "2026-08-20T19:43:09.000Z",
+      "total": "65000.00"
+    },
+    {
+      "id_venta": 11,
+      "id_cliente": 11,
+      "id_empleado": 11,
+      "fecha": "2026-08-20T19:43:09.000Z",
+      "total": "48000.00"
+    },
+    {
+      "id_venta": 12,
+      "id_cliente": 12,
+      "id_empleado": 12,
+      "fecha": "2026-08-20T19:43:09.000Z",
+      "total": "72000.00"
+    },
+    {
+      "id_venta": 13,
+      "id_cliente": 13,
+      "id_empleado": 13,
+      "fecha": "2026-08-20T19:43:09.000Z",
+      "total": "58000.00"
+    },
+    {
+      "id_venta": 14,
+      "id_cliente": 14,
+      "id_empleado": 14,
+      "fecha": "2026-08-20T19:43:09.000Z",
+      "total": "62000.00"
+    },
+    {
+      "id_venta": 15,
+      "id_cliente": 15,
+      "id_empleado": 15,
+      "fecha": "2026-08-20T19:43:09.000Z",
+      "total": "53000.00"
+    },
+    {
+      "id_venta": 16,
+      "id_cliente": 16,
+      "id_empleado": 16,
+      "fecha": "2026-08-20T19:43:09.000Z",
+      "total": "90000.00"
+    },
+    {
+      "id_venta": 22,
+      "id_cliente": 1,
+      "id_empleado": 1,
+      "fecha": "2026-08-26T16:21:15.000Z",
+      "total": "90000.00"
+    },
+    {
+      "id_venta": 23,
+      "id_cliente": 1,
+      "id_empleado": 1,
+      "fecha": "2026-09-14T16:21:15.000Z",
+      "total": "25700.00"
+    }
+  ]
+}
