@@ -1,0 +1,19 @@
+{
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "start": "php artisan serve --host=127.0.0.1 --port=8000",
+        "start:api": "node index.js",
+        "dev:api": "node --watch index.js",
+        "dev": "vite",
+        "build": "vite build",
+        "test": "php artisan test"
+    },
+    "devDependencies": {
+        "axios": "^1.1.2",
+        "laravel-vite-plugin": "^0.7.2",
+        "lodash": "^4.17.19",
+        "postcss": "^8.1.14",
+        "vite": "^4.0.0"
+    }
+}

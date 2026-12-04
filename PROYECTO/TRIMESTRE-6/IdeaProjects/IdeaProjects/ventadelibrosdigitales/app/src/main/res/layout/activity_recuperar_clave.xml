@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true"
+    android:fadeScrollbars="false">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_margin="12dp"
+        android:background="@drawable/bg_admin_login_card"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <ImageView
+            android:layout_width="76dp"
+            android:layout_height="76dp"
+            android:layout_marginBottom="4dp"
+            android:contentDescription="@string/logo_description"
+            android:scaleType="fitCenter"
+            android:src="@drawable/emblema_del_libro_m_gico_azul" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            android:fontFamily="sans-serif"
+            android:text="@string/panel_administrativo_login"
+            android:textColor="#45D9FF"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:fontFamily="sans-serif"
+            android:text="@string/recuperacion_titulo"
+            android:textColor="#F5F7FF"
+            android:textSize="22sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:layout_marginBottom="14dp"
+            android:fontFamily="sans-serif"
+            android:gravity="center"
+            android:text="@string/recuperacion_descripcion"
+            android:textColor="#D1D8E8"
+            android:textSize="11sp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fontFamily="sans-serif"
+            android:labelFor="@id/etUsuarioRecuperacion"
+            android:text="@string/etiqueta_usuario"
+            android:textColor="#FFFFFF"
+            android:textSize="11sp" />
+
+        <EditText
+            android:id="@+id/etUsuarioRecuperacion"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:autofillHints="username"
+            android:background="@drawable/bg_admin_login_input"
+            android:fontFamily="sans-serif"
+            android:inputType="text"
+            android:minHeight="56dp"
+            android:paddingStart="14dp"
+            android:paddingEnd="14dp"
+            android:singleLine="true"
+            android:textColor="#101827"
+            android:textColorHint="#657487"
+            android:textSize="14sp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:fontFamily="sans-serif"
+            android:labelFor="@id/etClaveNueva"
+            android:text="@string/nueva_contrasena"
+            android:textColor="#FFFFFF"
+            android:textSize="11sp" />
+
+        <EditText
+            android:id="@+id/etClaveNueva"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:autofillHints="newPassword"
+            android:background="@drawable/bg_admin_login_input"
+            android:fontFamily="sans-serif"
+            android:inputType="textPassword"
+            android:minHeight="56dp"
+            android:paddingStart="14dp"
+            android:paddingEnd="14dp"
+            android:singleLine="true"
+            android:textColor="#101827"
+            android:textColorHint="#657487"
+            android:textSize="14sp" />
+
+        <CheckBox
+            android:id="@+id/cbMostrarClaveRecuperacion"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:buttonTint="@color/admin_checkbox_tint"
+            android:fontFamily="sans-serif"
+            android:text="@string/mostrar_contrasena"
+            android:textColor="#FFFFFF"
+            android:textSize="12sp" />
+
+        <TextView
+            android:id="@+id/tvMensajeRecuperacion"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:fontFamily="sans-serif"
+            android:textColor="#FFFFFF"
+            android:textSize="11sp" />
+
+        <Button
+            android:id="@+id/btnRestablecerClave"
+            android:layout_width="205dp"
+            android:layout_height="40dp"
+            android:layout_marginTop="10dp"
+            android:background="@drawable/bg_login_button"
+            android:backgroundTint="@null"
+            android:fontFamily="sans-serif"
+            android:minHeight="40dp"
+            android:minWidth="0dp"
+            android:text="@string/restablecer_contrasena"
+            android:textAllCaps="true"
+            android:textColor="#111111"
+            android:textSize="12sp" />
+
+        <Button
+            android:id="@+id/btnVolverRecuperacion"
+            android:layout_width="205dp"
+            android:layout_height="40dp"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/bg_login_button"
+            android:backgroundTint="@null"
+            android:fontFamily="sans-serif"
+            android:minHeight="40dp"
+            android:minWidth="0dp"
+            android:text="@string/volver"
+            android:textAllCaps="true"
+            android:textColor="#111111"
+            android:textSize="12sp" />
+
+    </LinearLayout>
+</ScrollView>

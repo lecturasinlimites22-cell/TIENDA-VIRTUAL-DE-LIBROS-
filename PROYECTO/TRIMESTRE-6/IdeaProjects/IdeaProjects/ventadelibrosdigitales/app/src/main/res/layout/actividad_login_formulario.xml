@@ -1,0 +1,198 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:scrollbars="vertical"
+    android:fadeScrollbars="false"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="10dp"
+        android:layout_marginTop="8dp"
+        android:layout_marginEnd="10dp"
+        android:layout_marginBottom="8dp"
+        android:background="@drawable/bg_admin_login_card"
+        android:gravity="top|center_horizontal"
+        android:orientation="vertical"
+        android:paddingStart="18dp"
+        android:paddingTop="14dp"
+        android:paddingEnd="18dp"
+        android:paddingBottom="14dp">
+
+        <ImageView
+            android:layout_width="60dp"
+            android:layout_height="60dp"
+            android:layout_marginBottom="2dp"
+            android:contentDescription="@string/logo_description"
+            android:scaleType="fitCenter"
+            android:src="@drawable/emblema_del_libro_m_gico_azul" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="6dp"
+            android:text="@string/panel_administrativo_login"
+            android:textColor="#45D9FF"
+            android:textSize="12sp"
+            android:fontFamily="sans-serif"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="0dp"
+            android:text="@string/login_titulo"
+            android:textColor="#F5F7FF"
+            android:textSize="22sp"
+            android:fontFamily="sans-serif"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:layout_marginBottom="8dp"
+            android:gravity="center"
+            android:text="@string/login_admin_descripcion"
+            android:textColor="#D1D8E8"
+            android:textSize="12sp"
+            android:fontFamily="sans-serif" />
+
+
+        <TextView
+            android:id="@+id/tvEtiquetaUsuario"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:labelFor="@id/etUsuario"
+            android:text="@string/etiqueta_usuario"
+            android:textColor="#FFFFFF"
+            android:textSize="12sp"
+            android:fontFamily="sans-serif" />
+
+        <EditText
+            android:id="@+id/etUsuario"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:maxWidth="320dp"
+            android:autofillHints="username"
+            android:inputType="text"
+            android:minHeight="50dp"
+            android:background="@drawable/bg_admin_login_input"
+            android:paddingStart="14dp"
+            android:paddingEnd="14dp"
+            android:singleLine="true"
+            android:textColor="#101827"
+            android:textColorHint="#657487"
+            android:fontFamily="sans-serif"
+            android:textSize="14sp" />
+
+        
+
+        <TextView
+            android:id="@+id/tvEtiquetaClave"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:labelFor="@id/etClave"
+            android:text="@string/etiqueta_clave"
+            android:textColor="#FFFFFF"
+            android:textSize="12sp"
+            android:fontFamily="sans-serif" />
+
+        <EditText
+            android:id="@+id/etClave"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:maxWidth="320dp"
+            android:autofillHints="password"
+            android:inputType="textPassword"
+            android:minHeight="50dp"
+            android:background="@drawable/bg_admin_login_input"
+            android:paddingStart="14dp"
+            android:paddingEnd="14dp"
+            android:singleLine="true"
+            android:textColor="#101827"
+            android:textColorHint="#657487"
+            android:fontFamily="sans-serif"
+            android:textSize="14sp" />
+
+        <CheckBox
+            android:id="@+id/cbMostrarClaveLogin"
+            android:layout_width="wrap_content"
+            android:layout_height="40dp"
+            android:layout_gravity="start"
+            android:buttonTint="@color/admin_checkbox_tint"
+            android:text="@string/mostrar_contrasena"
+            android:textColor="#FFFFFF"
+            android:textSize="12sp"
+            android:fontFamily="sans-serif" />
+
+        
+
+        <TextView
+            android:id="@+id/tvOlvideContrasena"
+            android:layout_width="wrap_content"
+            android:layout_height="40dp"
+            android:layout_gravity="end"
+            android:layout_marginTop="2dp"
+            android:clickable="true"
+            android:focusable="true"
+            android:text="@string/olvide_contrasena"
+            android:textColor="#45D9FF"
+            android:textSize="11sp"
+            android:fontFamily="sans-serif" />
+
+        
+
+        <TextView
+            android:id="@+id/tvMensajeLogin"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:textColor="#FFFFFF"
+            android:textSize="11sp"
+            android:fontFamily="sans-serif" />
+
+        <Button
+            android:id="@+id/btnIngresar"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginTop="8dp"
+            android:maxWidth="320dp"
+            android:background="@drawable/bg_admin_table_button"
+            android:backgroundTint="@null"
+            android:minHeight="48dp"
+            android:minWidth="0dp"
+            android:text="@string/iniciar_sesion"
+            android:textAllCaps="true"
+            android:textColor="#111111"
+            android:textSize="14sp"
+            android:fontFamily="sans-serif" />
+
+        <Button
+            android:id="@+id/btnAbrirRegistro"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginTop="8dp"
+            android:maxWidth="320dp"
+            android:background="@drawable/bg_login_button"
+            android:backgroundTint="@null"
+            android:minHeight="48dp"
+            android:minWidth="0dp"
+            android:text="@string/registrar_desde_login"
+            android:textAllCaps="true"
+            android:textColor="#111111"
+            android:textSize="14sp"
+            android:fontFamily="sans-serif" />
+
+    </LinearLayout>
+</ScrollView>
+
+
+
+
+
