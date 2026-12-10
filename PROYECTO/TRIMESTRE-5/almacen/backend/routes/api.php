@@ -27,16 +27,20 @@ Route::get('/', function () {
 
 Route::get('/user', function (Request $request) {
     return $request->user();
-})->middleware('auth:sanctum');
+})->middleware('jwt.auth');
 
-//rutas publicas (no requieren autenticacion)
+// Rutas públicas de autenticación.
 Route::post('/login', [AuthController::class, 'login']);
-Route::put('/perfil', [UsuarioControlador::class, 'updateProfile'])->middleware('jwt.auth');
+Route::post('/register', [AuthController::class, 'register']);
+Route::post('/password/reset-link', [AuthController::class, 'sendPasswordResetLink'])->middleware('throttle:5,1');
+Route::post('/password/reset', [AuthController::class, 'resetPassword'])->middleware('throttle:10,1');
+Route::post('/refresh', [AuthController::class, 'refresh'])->middleware('throttle:30,1');
+Route::put('/perfil', [AuthController::class, 'updateProfile'])->middleware('jwt.auth');
 
-//rutas de autenticacion
+// Las lecturas de catálogo son públicas; los cambios y las rutas de sesión requieren JWT.
+Route::middleware('jwt.writes')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout']); 
-    Route::get('/me', [AuthController::class, 'me']);
-    Route::post('/refresh', [AuthController::class, 'refresh']);
+    Route::get('/me', [AuthController::class, 'me'])->middleware('jwt.auth');
 
 
 
@@ -106,9 +110,9 @@ Route::delete('/libros/{id_libro}', [LibroControlador::class, 'destroy']);
 // RUTAS DE LIBRO-AUTOR
 Route::get('/libro-autores', [LibroAutorControlador::class, 'index']);
 Route::post('/libro-autores', [LibroAutorControlador::class, 'store']);
-Route::get('/libro-autores/{id_libro}', [LibroAutorControlador::class, 'show']);
-Route::put('/libro-autores/{id_libro}', [LibroAutorControlador::class, 'update']);
-Route::delete('/libro-autores/{id_libro}', [LibroAutorControlador::class, 'destroy']);
+Route::get('/libro-autores/{id_libro}/{id_autor}', [LibroAutorControlador::class, 'show']);
+Route::put('/libro-autores/{id_libro}/{id_autor}', [LibroAutorControlador::class, 'update']);
+Route::delete('/libro-autores/{id_libro}/{id_autor}', [LibroAutorControlador::class, 'destroy']);
 
 // RUTAS DE METODOS DE PAGO
 Route::get('/metodos-pago', [MetodoPagoControlador::class, 'index']);
@@ -127,9 +131,9 @@ Route::delete('/pagos/{id_pago}', [PagoControlador::class, 'destroy']);
 // RUTAS DE ROL-USUARIO
 Route::get('/rol-usuarios', [RolUsuarioControlador::class, 'index']);
 Route::post('/rol-usuarios', [RolUsuarioControlador::class, 'store']);
-Route::get('/rol-usuarios/{id_rol}', [RolUsuarioControlador::class, 'show']);
-Route::put('/rol-usuarios/{id_rol}', [RolUsuarioControlador::class, 'update']);
-Route::delete('/rol-usuarios/{id_rol}', [RolUsuarioControlador::class, 'destroy']);
+Route::get('/rol-usuarios/{id_rol}/{id_usuario}', [RolUsuarioControlador::class, 'show']);
+Route::put('/rol-usuarios/{id_rol}/{id_usuario}', [RolUsuarioControlador::class, 'update']);
+Route::delete('/rol-usuarios/{id_rol}/{id_usuario}', [RolUsuarioControlador::class, 'destroy']);
 
 // RUTAS DE VENTAS
 Route::get('/ventas', [VentaControlador::class, 'index']);
@@ -137,3 +141,4 @@ Route::post('/ventas', [VentaControlador::class, 'store']);
 Route::get('/ventas/{id_venta}', [VentaControlador::class, 'show']);
 Route::put('/ventas/{id_venta}', [VentaControlador::class, 'update']);
 Route::delete('/ventas/{id_venta}', [VentaControlador::class, 'destroy']);
+});

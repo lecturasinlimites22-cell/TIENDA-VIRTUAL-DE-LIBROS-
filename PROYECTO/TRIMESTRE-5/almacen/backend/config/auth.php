@@ -1,6 +1,6 @@
 <?php
 
-use App\Models\usuarioModelos;
+use App\Models\UsuarioModel;
 return [
 
     /*
@@ -69,7 +69,7 @@ return [
  'providers' => [
     'users' => [
         'driver' => 'eloquent',
-        'model' => App\Models\usuarioModelos::class,
+        'model' => UsuarioModel::class,
     ],
 ],
 
@@ -91,7 +91,7 @@ return [
     'passwords' => [
         'users' => [
             'provider' => 'users',
-            'table' => env('AUTH_PASSWORDS_TABLE', 'password_resets_tokens'),
+            'table' => env('AUTH_PASSWORDS_TABLE', 'password_resets'),
             'expire' => 60,
             'throttle' => 60,
         ],

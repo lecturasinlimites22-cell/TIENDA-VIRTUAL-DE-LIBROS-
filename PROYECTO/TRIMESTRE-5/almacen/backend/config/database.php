@@ -106,7 +106,7 @@ return [
     |
     */
 
-    'migrations' => 'migrations',
+    'migrations' => env('MIGRATION_TABLE', 'migrations'),
 
     /*
     |--------------------------------------------------------------------------

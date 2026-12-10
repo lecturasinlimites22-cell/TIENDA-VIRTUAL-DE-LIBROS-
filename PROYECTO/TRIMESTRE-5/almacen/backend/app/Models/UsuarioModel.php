@@ -4,11 +4,12 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
+use Illuminate\Notifications\Notifiable;
 use Tymon\JWTAuth\Contracts\JWTSubject;
 
 class UsuarioModel extends Authenticatable implements JWTSubject
 {
-    use HasFactory;
+    use HasFactory, Notifiable;
 
     protected $table = 'usuario';
     public $timestamps = false;
@@ -37,6 +38,8 @@ class UsuarioModel extends Authenticatable implements JWTSubject
             RolModel::class,
             'rol_usuario',
             'id_usuario',
+            'id_rol',
+            'id_usuario',
             'id_rol'
         );
     }
@@ -45,6 +48,16 @@ class UsuarioModel extends Authenticatable implements JWTSubject
     public function getJWTIdentifier()
     {
         return $this->getKey();
+    }
+
+    public function getEmailForPasswordReset()
+    {
+        return $this->correo;
+    }
+
+    public function routeNotificationForMail($notification = null)
+    {
+        return $this->correo;
     }
 
     public function getJWTCustomClaims()

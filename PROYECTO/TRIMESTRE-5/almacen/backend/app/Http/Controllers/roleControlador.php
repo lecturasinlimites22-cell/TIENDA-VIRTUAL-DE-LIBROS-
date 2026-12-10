@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\rolesModelos;
+use App\Models\RolModel;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
 
@@ -10,7 +10,7 @@ class roleControlador extends Controller
 {
     public function index()
     {
-        $Roles = rolesModelos::all();
+        $Roles = RolModel::all();
 
         if ($Roles->isEmpty()) {
             return response()->json([
@@ -37,7 +37,7 @@ class roleControlador extends Controller
             ], 400);
         }
 
-        $rol = rolesModelos::create([
+        $rol = RolModel::create([
             'nombre' => $request->input('nombre'),
             'descripcion' => $request->input('descripcion'),
         ]);
@@ -51,7 +51,7 @@ class roleControlador extends Controller
 
     public function show($id)
     {
-        $rol = rolesModelos::find($id);
+        $rol = RolModel::find($id);
 
         if (! $rol) {
             return response()->json([
@@ -65,7 +65,7 @@ class roleControlador extends Controller
 
     public function update(Request $request, $id)
     {
-        $rol = rolesModelos::find($id);
+        $rol = RolModel::find($id);
 
         if (! $rol) {
             return response()->json([
@@ -100,7 +100,7 @@ class roleControlador extends Controller
 
     public function destroy($id)
     {
-        $rol = rolesModelos::find($id);
+        $rol = RolModel::find($id);
 
         if (! $rol) {
             return response()->json([

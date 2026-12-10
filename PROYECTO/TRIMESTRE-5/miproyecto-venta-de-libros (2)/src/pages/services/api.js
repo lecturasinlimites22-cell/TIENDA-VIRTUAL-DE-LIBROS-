@@ -1,6 +1,7 @@
 import axios from 'axios';
+import API_BASE from '../../services/api.js';
 
 const api = axios.create({
-    baseURL: "http://127.0.0.1:8001"
+    baseURL: API_BASE,
 })
 export default api;

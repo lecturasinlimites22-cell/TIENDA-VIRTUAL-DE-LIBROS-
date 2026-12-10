@@ -1,30 +1,11 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Header from "../components/Header";
 import Footer from "../components/Foooter";
 import Nav from "../components/Nav";
 import { clientes as clientesBase, empleados as empleadosBase, libros as librosBase, ventas } from "../data/libros.js.example";
+import API_BASE from "../services/api.js";
 
-const cuentasBase = [
-    {
-        role: "Usuario",
-        name: "Usuario Demo",
-        username: "demo.usuario",
-        email: "demo@libreria.com",
-        password: "123456",
-        phone: "3000000000",
-        city: "Bogota",
-    },
-   
-    {
-        role: "Administrador",
-        name: "Admin Libreria",
-        username: "admin",
-        email: "admin@gmail.com",
-        password: "123",
-        phone: "3000000001",
-        city: "Bogota",
-    },
-];
+const cuentasBase = [];
 
 function formatPrice(price) {
     const numericPrice = Number(price);
@@ -147,13 +128,8 @@ function getRandomPin() {
     return String(Math.floor(100000 + Math.random() * 900000));
 }
 
-function getAuthToken() {
-    return `${Math.random().toString(36).slice(2)}.${Math.random().toString(36).slice(2)}`;
-}
-
 const STORAGE_PREFIX = "bookstore-";
 const ADMIN_APP_URL = "http://localhost:3000/#";
-const API_BASE = "http://127.0.0.1:8001/api";
 
 function getStorageKey(key) {
     return `${STORAGE_PREFIX}${key}`;
@@ -172,6 +148,17 @@ function loadFromStorage(key, fallback) {
 function loadArrayFromStorage(key, fallback) {
     const stored = loadFromStorage(key, null);
     return Array.isArray(stored) && stored.length ? stored : fallback;
+}
+
+function loadSavedSession() {
+    const savedSession = loadFromStorage("session", null);
+    if (savedSession?.token) return savedSession;
+
+    const savedToken = loadFromStorage("token", null);
+    if (!savedToken) return savedSession;
+
+    const savedAccount = loadArrayFromStorage("accounts", []).find((account) => account.token === savedToken);
+    return savedAccount || savedSession;
 }
 
 function saveToStorage(key, value) {
@@ -239,15 +226,22 @@ function mergeApiBooks(data) {
 }
 
 function Inicio({ initialScreen = "home", initialAuthMode = "login" }) {
+    const resetParams = new URLSearchParams(window.location.search);
+    const [passwordResetToken, setPasswordResetToken] = useState(() => resetParams.get("reset_token") || "");
+    const [passwordResetEmail, setPasswordResetEmail] = useState(() => resetParams.get("email") || "");
     const [authMode, setAuthMode] = useState(initialAuthMode);
     const [isRecoveringPassword, setIsRecoveringPassword] = useState(false);
+    const [isLoggingIn, setIsLoggingIn] = useState(false);
+    const loginInProgress = useRef(false);
     const [isEditingProfile, setIsEditingProfile] = useState(false);
     const [isChangingPassword, setIsChangingPassword] = useState(false);
-    const [screen, setScreen] = useState(initialScreen);
+    const [session, setSession] = useState(loadSavedSession);
+    const [screen, setScreen] = useState(() => passwordResetToken
+        ? "login"
+        : initialScreen === "login" && session ? "user" : initialScreen);
     const [menuAbierto, setMenuAbierto] = useState(false);
 
     const [feedback, setFeedback] = useState("");
-    const [session, setSession] = useState(() => loadFromStorage("session", null));
     const [accounts, setAccounts] = useState(() => loadArrayFromStorage("accounts", cuentasBase));
     const [books, setBooks] = useState(() => mergeApiBooks(loadFromStorage("books", librosBase)));
     const [cartItems, setCartItems] = useState(() => loadFromStorage("cart", []));
@@ -259,6 +253,49 @@ function Inicio({ initialScreen = "home", initialAuthMode = "login" }) {
     const [selectedWhatsAppNumber, setSelectedWhatsAppNumber] = useState("573001234567");
     const [downloadAccess, setDownloadAccess] = useState(() => loadFromStorage("downloadAccess", []));
     const [pendingDownload, setPendingDownload] = useState(() => loadFromStorage("pendingDownload", null));
+
+    async function authenticatedFetch(url, options = {}) {
+        let token = loadFromStorage("token", session?.token);
+        const send = (authToken) => fetch(url, {
+            ...options,
+            credentials: "include",
+            headers: {
+                Accept: "application/json",
+                ...(options.body ? { "Content-Type": "application/json" } : {}),
+                ...options.headers,
+                ...(authToken ? { Authorization: `Bearer ${authToken}` } : {}),
+            },
+        });
+
+        let response = await send(token);
+        if (response.status !== 401 || !token) return response;
+
+        try {
+            const refreshResponse = await fetch(`${API_BASE}/refresh`, {
+                method: "POST",
+                credentials: "include",
+                headers: { Accept: "application/json", Authorization: `Bearer ${token}` },
+            });
+            const refreshResult = await refreshResponse.json().catch(() => ({}));
+            token = refreshResult?.data?.token;
+
+            if (refreshResponse.ok && token) {
+                saveToStorage("token", token);
+                saveToStorage("session", session ? { ...session, token } : null);
+                setSession((current) => current ? { ...current, token } : current);
+                return send(token);
+            }
+        } catch {
+            // The session is cleared below when the API cannot renew it.
+        }
+
+        saveToStorage("token", null);
+        saveToStorage("session", null);
+        setSession(null);
+        setScreen("login");
+        setFeedback("Tu sesión venció. Inicia sesión nuevamente.");
+        return response;
+    }
 
     const whatsappNumbers = [
         { id: "soporte", label: "Soporte", number: "573125712998" },
@@ -284,9 +321,8 @@ function Inicio({ initialScreen = "home", initialAuthMode = "login" }) {
                 {
                     url: `${API_BASE}/usuarios`,
                     setter: setAccounts,
-                    fallback: cuentasBase,
+                    fallback: [],
                     transform: (data) => getApiRows(data, "usuario").map(mapApiAccount),
-                    mergeWithCurrent: true,
                 },
             ];
 
@@ -726,13 +762,11 @@ function logout() {
         }
 
         try {
-            const response = await fetch(`${API_BASE}/perfil`, {
+            const response = await authenticatedFetch(`${API_BASE}/perfil`, {
                 method: "PUT",
-                credentials: "include",
                 headers: {
                     Accept: "application/json",
                     "Content-Type": "application/json",
-                    Authorization: `Bearer ${session.token}`,
                 },
                 body: JSON.stringify(profile),
             });
@@ -825,13 +859,11 @@ function logout() {
         let message = "Contrasena actualizada correctamente.";
         if (session?.id) {
             try {
-                const response = await fetch(`${API_BASE}/usuarios/${session.id}`, {
+                const response = await authenticatedFetch(`${API_BASE}/usuarios/${session.id}`, {
                     method: "PUT",
-                    credentials: "include",
                     headers: {
                         Accept: "application/json",
                         "Content-Type": "application/json",
-                        Authorization: `Bearer ${session.token}`,
                     },
                     body: JSON.stringify({ password: newPassword }),
                 });
@@ -849,107 +881,110 @@ function logout() {
 
     async function handlePasswordRecovery(event) {
         event.preventDefault();
-        const formElement = event.currentTarget;
-        const form = new FormData(formElement);
-        const email = normalizeValue(form.get("email"));
-        const phone = String(form.get("phone") || "").replace(/\D/g, "");
-        const newPassword = String(form.get("newPassword") || "");
-        const confirmPassword = String(form.get("confirmPassword") || "");
-
-        if (newPassword.length < 6) {
-            setFeedback("La nueva contrasena debe tener al menos 6 caracteres.");
-            return;
-        }
-
-        if (newPassword !== confirmPassword) {
-            setFeedback("Las nuevas contrasenas no coinciden.");
-            return;
-        }
-
-        const matchesRecoveryDetails = (item) =>
-            normalizeValue(item.email || item.correo) === email &&
-            String(item.phone || item.telefono || "").replace(/\D/g, "") === phone;
-        const localAccount = [...accounts, ...cuentasBase].find(matchesRecoveryDetails);
-        let account = null;
-        let databaseAccount;
-
         try {
-            const response = await fetch(`${API_BASE}/usuarios`);
-            if (!response.ok) throw new Error(`HTTP ${response.status}`);
-            const apiAccounts = getApiRows(await response.json(), "usuario").map(mapApiAccount);
-            databaseAccount = apiAccounts.find(matchesRecoveryDetails);
-            account = databaseAccount || localAccount;
-        } catch (error) {
-            console.error("No se pudo conectar con la base de datos para recuperar la contrasena", error);
-            setFeedback("No se pudo conectar con la base de datos. Inicia la aplicacion con npm run dev e intenta de nuevo.");
-            return;
-        }
-
-        if (!account) {
-            setFeedback("No encontramos una cuenta con ese correo y celular. Verifica los datos registrados.");
-            return;
-        }
-
-        let databaseResponse;
-        try {
-            const requestBody = {
-                username: account.username,
-                correo: account.email || account.correo,
-                password: newPassword,
-                nombre: account.name || account.nombre || account.username,
-                telefono: account.phone || account.telefono || "",
-                direccion: account.city || account.ciudad || account.direccion || "",
-            };
-            databaseResponse = await fetch(databaseAccount?.id
-                ? `${API_BASE}/usuarios/${databaseAccount.id}`
-                : `${API_BASE}/usuarios`, {
-                method: databaseAccount?.id ? "PUT" : "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify(requestBody),
+            const form = new FormData(event.currentTarget);
+            const correo = normalizeValue(form.get("email"));
+            const response = await fetch(`${API_BASE}/password/reset-link`, {
+                method: "POST",
+                headers: { Accept: "application/json", "Content-Type": "application/json" },
+                body: JSON.stringify({ correo }),
             });
-            if (!databaseResponse.ok) throw new Error(`HTTP ${databaseResponse.status}`);
+            const result = await response.json().catch(() => ({}));
+            if (!response.ok) {
+                throw new Error(result.message || "No se pudo enviar el enlace de recuperación.");
+            }
+            setFeedback(result.message || "Revisa tu correo para continuar.");
         } catch (error) {
-            console.error("No se pudo guardar la nueva contrasena en la base de datos", error);
-            setFeedback("No se pudo guardar la nueva contrasena en la base de datos. Intenta de nuevo.");
+            setFeedback(error.message || "No se pudo solicitar la recuperación de contraseña.");
+        }
+    }
+
+    async function handlePasswordReset(event) {
+        event.preventDefault();
+        const form = new FormData(event.currentTarget);
+        const password = String(form.get("newPassword") || "");
+        const passwordConfirmation = String(form.get("confirmPassword") || "");
+
+        if (password.length < 8) {
+            setFeedback("La contraseña debe tener al menos 8 caracteres.");
+            return;
+        }
+        if (password !== passwordConfirmation) {
+            setFeedback("Las contraseñas no coinciden.");
             return;
         }
 
-        const updatedAccount = mapApiAccount({ ...account, ...(await databaseResponse.json()), password: newPassword });
-        const matchesAccount = (item) =>
-            normalizeValue(item.username) === normalizeValue(account.username) ||
-            normalizeValue(item.email) === normalizeValue(account.email);
-        const nextAccounts = accounts.some(matchesAccount)
-            ? accounts.map((item) => matchesAccount(item) ? { ...item, ...updatedAccount, token: item.token } : item)
-            : [...accounts, updatedAccount];
+        try {
+            const response = await fetch(`${API_BASE}/password/reset`, {
+                method: "POST",
+                headers: { Accept: "application/json", "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    correo: passwordResetEmail,
+                    token: passwordResetToken,
+                    password,
+                    password_confirmation: passwordConfirmation,
+                }),
+            });
+            const result = await response.json().catch(() => ({}));
+            if (!response.ok) {
+                throw new Error(result.message || "El enlace venció o no es válido.");
+            }
 
-        setAccounts(nextAccounts);
-        saveToStorage("accounts", nextAccounts);
-        formElement.reset();
-        setFeedback("Contrasena restablecida y guardada en la base de datos. Ya puedes iniciar sesion.");
-        setIsRecoveringPassword(false);
+            const cleanUrl = new URL(window.location.href);
+            cleanUrl.searchParams.delete("reset_token");
+            cleanUrl.searchParams.delete("email");
+            window.history.replaceState({}, "", cleanUrl.toString());
+            setPasswordResetToken("");
+            setPasswordResetEmail("");
+            setIsRecoveringPassword(false);
+            setFeedback(result.message || "Contraseña restablecida. Ya puedes iniciar sesión.");
+        } catch (error) {
+            setFeedback(error.message || "No se pudo restablecer la contraseña.");
+        }
     }
 
     async function handleLogin(event) {
         event.preventDefault();
-        const form = new FormData(event.currentTarget);
-        const username = String(form.get("username") || "").trim();
-        const password = String(form.get("password") || "");
-        const normalizedUsername = normalizeValue(username);
-        const isAdminLogin =
-            (normalizedUsername === "admin" || normalizedUsername === "admin@gmail.com") &&
-            password === "123";
+        if (loginInProgress.current) return;
 
-        let account = null;
-        if (isAdminLogin) {
-            account = { ...cuentasBase.find((item) => normalizeValue(item.role) === "administrador") };
-        } else {
+        loginInProgress.current = true;
+        setIsLoggingIn(true);
+        setFeedback("Validando tus datos...");
+
+        try {
+            const form = new FormData(event.currentTarget);
+            const username = String(form.get("username") || "").trim();
+            const password = String(form.get("password") || "");
+            let account = null;
+
             try {
-                const response = await fetch(`${API_BASE}/login`, {
+                const loginRequest = {
                     method: "POST",
                     headers: { Accept: "application/json", "Content-Type": "application/json" },
                     credentials: "include",
                     body: JSON.stringify({ username, password }),
-                });
+                };
+                let response;
+                for (let attempt = 0; attempt < 2; attempt += 1) {
+                    const controller = new AbortController();
+                    const timeoutId = window.setTimeout(() => controller.abort(), 10000);
+                    try {
+                        response = await fetch(`${API_BASE}/login`, { ...loginRequest, signal: controller.signal });
+                    } catch (error) {
+                        if (attempt === 1) {
+                            throw new Error("No se pudo conectar con el servidor. Verifica que la API Laravel esté activa e inténtalo de nuevo.");
+                        }
+                        setFeedback("La conexión está tardando. Reintentando...");
+                        await new Promise((resolve) => window.setTimeout(resolve, 350));
+                        continue;
+                    } finally {
+                        window.clearTimeout(timeoutId);
+                    }
+
+                    if (response.status < 500 || attempt === 1) break;
+                    setFeedback("El servidor está tardando. Reintentando...");
+                    await new Promise((resolve) => window.setTimeout(resolve, 350));
+                }
                 const result = await response.json().catch(() => ({}));
                 if (!response.ok || !result.token || !result.data?.user) {
                     throw new Error(result.message || "Usuario o contrasena incorrectos.");
@@ -967,34 +1002,37 @@ function logout() {
                 setFeedback(error.message || "No se pudo iniciar sesion con Laravel.");
                 return;
             }
-        }
 
-        if (!account?.username) {
-            setFeedback("No se encontro la cuenta. Verifica tus datos e intenta de nuevo.");
-            return;
-        }
+            if (!account?.username) {
+                setFeedback("No se encontro la cuenta. Verifica tus datos e intenta de nuevo.");
+                return;
+            }
 
-        const normalizedRole = normalizeRole(account.role);
-        const accountWithToken = { ...account, role: normalizedRole, token: account.token || getAuthToken() };
-        const accountExists = accounts.some(
-            (item) => item.id === accountWithToken.id || normalizeValue(item.username) === normalizeValue(account.username)
-        );
-        const nextAccounts = accountExists
-            ? accounts.map((item) => item.id === accountWithToken.id || normalizeValue(item.username) === normalizeValue(account.username) ? accountWithToken : item)
-            : [...accounts, accountWithToken];
+            const normalizedRole = normalizeRole(account.role);
+            const accountWithToken = { ...account, role: normalizedRole };
+            const accountExists = accounts.some(
+                (item) => item.id === accountWithToken.id || normalizeValue(item.username) === normalizeValue(account.username)
+            );
+            const nextAccounts = accountExists
+                ? accounts.map((item) => item.id === accountWithToken.id || normalizeValue(item.username) === normalizeValue(account.username) ? accountWithToken : item)
+                : [...accounts, accountWithToken];
 
-        setSession(accountWithToken);
-        setAccounts(nextAccounts);
-        saveToStorage("session", accountWithToken);
-        saveToStorage("token", accountWithToken.token);
-        saveToStorage("accounts", nextAccounts);
-        if (normalizedRole === "Administrador") {
-            window.location.assign(`${ADMIN_APP_URL}/`);
-            return;
+            setSession(accountWithToken);
+            setAccounts(nextAccounts);
+            saveToStorage("session", accountWithToken);
+            saveToStorage("token", accountWithToken.token);
+            saveToStorage("accounts", nextAccounts);
+            if (normalizedRole === "Administrador") {
+                window.location.assign(`${ADMIN_APP_URL}/`);
+                return;
+            }
+            const nextScreen = postAuthScreen || "user";
+            setScreen(nextScreen);
+            setPostAuthScreen(null);
+        } finally {
+            loginInProgress.current = false;
+            setIsLoggingIn(false);
         }
-        const nextScreen = postAuthScreen || "user";
-        setScreen(nextScreen);
-        setPostAuthScreen(null);
     }
     async function handleRegister(event) {
         event.preventDefault();
@@ -1010,8 +1048,8 @@ function logout() {
             setFeedback("El celular debe tener 10 digitos.");
             return;
         }
-        if (password.length < 6) {
-            setFeedback("La contrasena debe tener al menos 6 caracteres.");
+        if (password.length < 8) {
+            setFeedback("La contrasena debe tener al menos 8 caracteres.");
             return;
         }
         if (password !== confirmPassword) {
@@ -1029,7 +1067,7 @@ function logout() {
                 return;
             }
 
-            const createResponse = await fetch(`${API_BASE}/usuarios`, {
+            const createResponse = await fetch(`${API_BASE}/register`, {
                 method: "POST",
                 credentials: "include",
                 headers: { Accept: "application/json", "Content-Type": "application/json" },
@@ -1084,9 +1122,11 @@ function logout() {
         };
 
         try {
-            const response = await fetch(`${API_BASE}/libros`, {
+            const response = await authenticatedFetch(`${API_BASE}/libros`, {
                 method: "POST",
-                headers: { "Content-Type": "application/json" },
+                headers: {
+                    "Content-Type": "application/json",
+                },
                 body: JSON.stringify(newBook),
             });
             if (response.ok) {
@@ -1112,7 +1152,7 @@ function logout() {
 
     async function deleteBook(id) {
         try {
-            const response = await fetch(`${API_BASE}/libros/${id}`, {
+            const response = await authenticatedFetch(`${API_BASE}/libros/${id}`, {
                 method: "DELETE",
             });
             if (!response.ok) {
@@ -1143,9 +1183,11 @@ function logout() {
             id_libro: id,
         };
         try {
-            const response = await fetch(`${API_BASE}/libros/${id}`, {
+            const response = await authenticatedFetch(`${API_BASE}/libros/${id}`, {
                 method: "PUT",
-                headers: { "Content-Type": "application/json" },
+                headers: {
+                    "Content-Type": "application/json",
+                },
                 body: JSON.stringify(updatedBook),
             });
             if (!response.ok) {
@@ -1212,7 +1254,8 @@ function logout() {
         );
     }
 
-    function renderLoginScreen() {
+    function renderLoginScreen({ allowRegistration = true } = {}) {
+        const activeAuthMode = allowRegistration ? authMode : "login";
         return (
             <main className="page-shell">
                 <section className="panel-box login-panel">
@@ -1220,43 +1263,49 @@ function logout() {
                         <iframe className="login-mark" src="/logo%20.html" title="Logo Venta de Libros" />
                         <div>
                             <h2>Venta de Libros Digital</h2>
-                            <p>Inicia sesión o regístrate para entrar a la tienda.</p>
+                            <p>{allowRegistration ? "Inicia sesión o regístrate para entrar a la tienda." : "Inicia sesión para consultar tu perfil."}</p>
                         </div>
                     </div>
 
                     <div className="auth-switch">
-                        <button className={authMode === "login" ? "active" : ""} type="button" onClick={() => { setAuthMode("login"); setIsRecoveringPassword(false); }}>
+                        <button className={activeAuthMode === "login" ? "active" : ""} type="button" onClick={() => { setAuthMode("login"); setIsRecoveringPassword(false); }}>
                             Iniciar Sesion
                         </button>
-                        <button className={authMode === "registro" ? "active" : ""} type="button" onClick={() => { setAuthMode("registro"); setIsRecoveringPassword(false); }}>
-                            Registro
-                        </button>
+                        {allowRegistration && (
+                            <button className={activeAuthMode === "registro" ? "active" : ""} type="button" onClick={() => { setAuthMode("registro"); setIsRecoveringPassword(false); }}>
+                                Registro
+                            </button>
+                        )}
                     </div>
 
-                    {authMode === "login" && isRecoveringPassword ? (
+                    {passwordResetToken ? (
+                        <form className="login-form" onSubmit={handlePasswordReset}>
+                            <div className="grupo-input">
+                                <label htmlFor="reset-email">Correo registrado</label>
+                                <input id="reset-email" type="email" value={passwordResetEmail} readOnly required />
+                            </div>
+                            <div className="grupo-input">
+                                <label htmlFor="reset-new-password">Nueva contraseña</label>
+                                <input id="reset-new-password" name="newPassword" type="password" minLength="8" autoComplete="new-password" required />
+                            </div>
+                            <div className="grupo-input">
+                                <label htmlFor="reset-confirm-password">Confirmar nueva contraseña</label>
+                                <input id="reset-confirm-password" name="confirmPassword" type="password" minLength="8" autoComplete="new-password" required />
+                            </div>
+                            <button className="login-submit" type="submit">Guardar contraseña</button>
+                        </form>
+                    ) : activeAuthMode === "login" && isRecoveringPassword ? (
                         <form className="login-form" onSubmit={handlePasswordRecovery}>
                             <div className="grupo-input">
                                 <label htmlFor="recovery-email">Correo registrado</label>
                                 <input id="recovery-email" name="email" type="email" autoComplete="email" required />
                             </div>
-                            <div className="grupo-input">
-                                <label htmlFor="recovery-phone">Celular registrado</label>
-                                <input id="recovery-phone" name="phone" type="tel" maxLength="10" autoComplete="tel" required />
-                            </div>
-                            <div className="grupo-input">
-                                <label htmlFor="recovery-new-password">Nueva contrasena</label>
-                                <input id="recovery-new-password" name="newPassword" type="password" minLength="6" autoComplete="new-password" required />
-                            </div>
-                            <div className="grupo-input">
-                                <label htmlFor="recovery-confirm-password">Confirmar nueva contrasena</label>
-                                <input id="recovery-confirm-password" name="confirmPassword" type="password" minLength="6" autoComplete="new-password" required />
-                            </div>
-                            <button className="login-submit" type="submit">Restablecer contrasena</button>
+                            <button className="login-submit" type="submit">Enviar enlace de recuperación</button>
                             <button className="forgot-password-link" type="button" onClick={() => { setIsRecoveringPassword(false); setFeedback(""); }}>
                                 Volver a iniciar sesion
                             </button>
                         </form>
-                    ) : authMode === "login" ? (
+                    ) : activeAuthMode === "login" ? (
                         <form className="login-form" onSubmit={handleLogin}>
                             <div className="grupo-input">
                                 <label>Usuario</label>
@@ -1270,7 +1319,9 @@ function logout() {
                                 <label>Contrasena</label>
                                 <input name="password" type="password" defaultValue="123456" required />
                             </div>
-                            <button className="login-submit" type="submit">Entrar al modulo principal</button>
+                            <button className="login-submit" type="submit" disabled={isLoggingIn}>
+                                {isLoggingIn ? "Ingresando..." : "Entrar al modulo principal"}
+                            </button>
                             <button className="forgot-password-link" type="button" onClick={() => { setIsRecoveringPassword(true); setFeedback(""); }}>
                                 ¿Olvidaste tu contraseña?
                             </button>
@@ -1311,7 +1362,7 @@ function logout() {
                         </form>
                     )}
 
-                    {feedback && <p className={`auth-feedback ${feedback.startsWith("Contrasena restablecida") ? "success" : "error"}`}>{feedback}</p>}
+                    {feedback && <p className={`auth-feedback ${feedback.startsWith("Contrasena restablecida") ? "success" : feedback.startsWith("Validando") || feedback.includes("Reintentando") ? "pending" : "error"}`} role="status" aria-live="polite">{feedback}</p>}
                     <p className="login-helper">El administrador solo inicia sesion. El registro crea cuentas de usuario.</p>
                 </section>
             </main>
@@ -2223,7 +2274,7 @@ function logout() {
                 { key: "editorial", label: "Editorial" },
             ],
         }),
-        profile: isAuthenticated ? renderProfileScreen() : renderLoginScreen(),
+        profile: isAuthenticated ? renderProfileScreen() : renderLoginScreen({ allowRegistration: false }),
         cart: renderCartScreen(),
         payments: renderPaymentsScreen(),
         support: renderSupportScreen(),
@@ -2309,4 +2360,3 @@ function logout() {
 }
 
 export default Inicio;
-

@@ -175,10 +175,11 @@ function AdminSession({ children }) {
           Contraseña
           <input
             type="password"
-            autoComplete="current-password"
+            autoComplete={registering ? 'new-password' : 'current-password'}
             value={password}
             onChange={(event) => setPassword(event.target.value)}
             placeholder="Contraseña"
+            minLength={registering ? 8 : 3}
             required
           />
         </label>
@@ -191,6 +192,16 @@ function AdminSession({ children }) {
         {error && <p className="login-error" role="alert">{error}</p>}
         <button type="submit">{registering ? 'Registrar usuario' : 'Iniciar sesión como administrador'}</button>
       </form>
+      <button
+        type="button"
+        onClick={() => {
+          setRegistering((current) => !current);
+          setError('');
+          setPassword('');
+        }}
+      >
+        {registering ? 'Volver a iniciar sesión' : 'Crear una cuenta'}
+      </button>
     </main>
   );
 }

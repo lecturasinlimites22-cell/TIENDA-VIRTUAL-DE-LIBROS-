@@ -3,6 +3,7 @@
 namespace App\Providers;
 
 // use Illuminate\Support\Facades\Gate;
+use Illuminate\Auth\Notifications\ResetPassword;
 use Illuminate\Foundation\Support\Providers\AuthServiceProvider as ServiceProvider;
 
 class AuthServiceProvider extends ServiceProvider
@@ -25,6 +26,14 @@ class AuthServiceProvider extends ServiceProvider
     {
         $this->registerPolicies();
 
-        //
+        ResetPassword::createUrlUsing(function ($user, string $token) {
+            $frontendUrl = rtrim(
+                env('PASSWORD_RESET_URL', 'http://localhost:5173'),
+                '/'
+            );
+
+            return $frontendUrl . '/login?reset_token=' . urlencode($token)
+                . '&email=' . urlencode($user->getEmailForPasswordReset());
+        });
     }
 }

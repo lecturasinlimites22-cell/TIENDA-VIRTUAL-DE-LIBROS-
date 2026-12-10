@@ -1667,6 +1667,11 @@ button:disabled{
     min-height:52px;
 }
 
+.login-submit:disabled{
+    cursor:wait;
+    opacity:.75;
+}
+
 .forgot-password-link{
     display:flex;
     align-items:center;
@@ -1722,6 +1727,12 @@ button:disabled{
     background:rgba(133,26,58,.2);
     border:1px solid rgba(255,102,148,.35);
     color:#ffc2d2;
+}
+
+.auth-feedback.pending{
+    background:rgba(0,180,210,.12);
+    border:1px solid rgba(0,229,255,.3);
+    color:#b9f7ff;
 }
 
 .login-helper{
@@ -2615,5 +2626,4 @@ button:disabled{
     background:linear-gradient(115deg, #ff0052, #ff7a8d, #be0dff, #ff0052);
     background-size:260% 260%;
 }
-
 

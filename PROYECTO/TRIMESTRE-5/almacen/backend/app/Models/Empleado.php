@@ -23,7 +23,7 @@ class Empleado extends Model
 
     public function usuario()
     {
-        return $this->belongsTo(usuarioModelos::class, 'id_usuario', 'id_usuario');
+        return $this->belongsTo(UsuarioModel::class, 'id_usuario', 'id_usuario');
     }
 
     public function ventas()

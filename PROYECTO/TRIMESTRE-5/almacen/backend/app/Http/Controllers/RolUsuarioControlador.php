@@ -10,8 +10,6 @@ class RolUsuarioControlador extends Controller
 {
     private $tabla = 'rol_usuario';
 
-    private $clave = 'id_rol';
-
     private function reglas()
     {
         return ['id_rol' => 'required|integer', 'id_usuario' => 'required|integer'];
@@ -34,27 +32,45 @@ class RolUsuarioControlador extends Controller
         return response()->json(['message' => 'Relacion rol-usuario creada exitosamente', 'status' => 201], 201);
     }
 
-    public function show($id_rol)
+    public function show($id_rol, $id_usuario)
     {
-        $dato = DB::table($this->tabla)->where($this->clave, $id_rol)->first();
+        $dato = DB::table($this->tabla)
+            ->where('id_rol', $id_rol)
+            ->where('id_usuario', $id_usuario)
+            ->first();
 
         return $dato ? response()->json($dato, 200) : response()->json(['message' => 'Relacion rol-usuario no encontrada', 'status' => 404], 404);
     }
 
-    public function update(Request $request, $id_rol)
+    public function update(Request $request, $id_rol, $id_usuario)
     {
-        if (! DB::table($this->tabla)->where($this->clave, $id_rol)->first()) {
+        $existe = DB::table($this->tabla)
+            ->where('id_rol', $id_rol)
+            ->where('id_usuario', $id_usuario)
+            ->exists();
+        if (! $existe) {
             return response()->json(['message' => 'Relacion rol-usuario no encontrada', 'status' => 404], 404);
         } $v = Validator::make($request->all(), $this->reglas());
         if ($v->fails()) {
             return response()->json(['message' => 'Error de validación', 'errors' => $v->errors(), 'status' => 400], 400);
-        } DB::table($this->tabla)->where($this->clave, $id_rol)->update($request->only('id_usuario'));
+        }
+        DB::table($this->tabla)
+            ->where('id_rol', $id_rol)
+            ->where('id_usuario', $id_usuario)
+            ->update($request->only('id_rol', 'id_usuario'));
 
         return response()->json(['message' => 'Relacion rol-usuario actualizada exitosamente', 'status' => 200], 200);
     }
 
-    public function destroy($id_rol)
+    public function destroy($id_rol, $id_usuario)
     {
-        return DB::table($this->tabla)->where($this->clave, $id_rol)->delete() ? response()->json(['message' => 'Relacion rol-usuario eliminada exitosamente', 'status' => 200], 200) : response()->json(['message' => 'Relacion rol-usuario no encontrada', 'status' => 404], 404);
+        $eliminados = DB::table($this->tabla)
+            ->where('id_rol', $id_rol)
+            ->where('id_usuario', $id_usuario)
+            ->delete();
+
+        return $eliminados
+            ? response()->json(['message' => 'Relacion rol-usuario eliminada exitosamente', 'status' => 200], 200)
+            : response()->json(['message' => 'Relacion rol-usuario no encontrada', 'status' => 404], 404);
     }
 }

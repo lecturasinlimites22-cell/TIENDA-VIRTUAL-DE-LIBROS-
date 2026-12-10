@@ -1,8 +1,10 @@
 {
     "private": true,
     "scripts": {
+        "start": "php artisan serve --host=127.0.0.1 --port=8001",
         "dev": "vite",
-        "build": "vite build"
+        "build": "vite build",
+        "test": "php artisan test"
     },
     "devDependencies": {
         "axios": "^1.1.2",

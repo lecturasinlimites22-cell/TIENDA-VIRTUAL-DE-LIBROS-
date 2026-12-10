@@ -21,11 +21,11 @@ class RolUsuario extends Model
 
     public function rol()
     {
-        return $this->belongsTo(rolesModelos::class, 'id_rol', 'id_rol');
+        return $this->belongsTo(RolModel::class, 'id_rol', 'id_rol');
     }
 
     public function usuario()
     {
-        return $this->belongsTo(usuarioModelos::class, 'id_usuario', 'id_usuario');
+        return $this->belongsTo(UsuarioModel::class, 'id_usuario', 'id_usuario');
     }
 }

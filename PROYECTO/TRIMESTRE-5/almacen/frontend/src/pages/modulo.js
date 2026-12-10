@@ -217,12 +217,12 @@ function Modulo() {
     const related = (references[field] || []).find((item) => String(Object.values(item)[0]) === String(row[field]));
     return related ? optionText(related) : String(row[field] ?? '');
   };
-  const openForm = (row) => { const formFields = row ? moduleFields.filter((field) => !keys.includes(field)) : moduleFields.filter((field) => keys.length > 1 || !keys.includes(field)); setEditing(row || 'new'); setForm(Object.fromEntries(formFields.map((field) => [field, row?.[field] ?? '']))); setMessage(''); };
+  const openForm = (row) => { const formFields = row ? moduleFields.filter((field) => keys.length > 1 || !keys.includes(field)) : moduleFields.filter((field) => keys.length > 1 || !keys.includes(field)); setEditing(row || 'new'); setForm(Object.fromEntries(formFields.map((field) => [field, row?.[field] ?? '']))); setMessage(''); };
   const updateField = (field, value) => setForm((current) => ({ ...current, [field]: value }));
   const save = async (event) => {
     event.preventDefault();
     const record = { ...form };
-    const emptyField = formFields.find((field) => String(record[field] ?? '').trim() === '');
+    const emptyField = formFields.find((field) => String(record[field] ?? '').trim() === '' && !(modulo === 'usuario' && field === 'password' && editing !== 'new'));
     if (emptyField) {
       setMessage(`El campo ${fieldLabel(emptyField)} es obligatorio.`);
       return;
@@ -272,6 +272,7 @@ function Modulo() {
         record[field] = Number(record[field]);
       }
     });
+    if (modulo === 'usuario' && editing !== 'new' && !record.password) delete record.password;
     try {
       const isNew = editing === 'new';
       const targetUrl = isNew ? `${apiUrl}/${resourcePath(modulo)}` : recordUrl(editing);
@@ -317,7 +318,7 @@ function Modulo() {
       setMessage(deleteError.message || 'No fue posible eliminar el registro de la base de datos.');
     }
   };
-  const formFields = editing ? (editing === 'new' ? moduleFields.filter((field) => keys.length > 1 || !keys.includes(field)) : moduleFields.filter((field) => !keys.includes(field))) : [];
+  const formFields = editing ? (editing === 'new' ? moduleFields.filter((field) => keys.length > 1 || !keys.includes(field)) : moduleFields.filter((field) => keys.length > 1 || !keys.includes(field))) : [];
   return (
     <section className="data-panel">
       <Link className="back-link" to="/">← Volver al inicio</Link>
@@ -353,11 +354,11 @@ function Modulo() {
                 </select>
               ) : (
                 <input
-                  required
+                  required={!(modulo === 'usuario' && field === 'password' && editing !== 'new')}
                   type={field === 'password' ? 'password' : field === 'telefono' ? 'tel' : dateTimeFields.has(field) ? 'datetime-local' : moneyFields.has(field) ? 'text' : numericFields.has(field) ? 'number' : 'text'}
                   inputMode={field === 'telefono' || numericFields.has(field) ? 'numeric' : undefined}
                   pattern={field === 'username' ? usernamePattern.source : field === 'titulo' || field === 'descripcion' ? titlePattern.source : field === 'direccion' ? cityPattern.source : nameFields.has(field) ? namePattern.source : field === 'telefono' ? phonePattern.source : numericFields.has(field) && !moneyFields.has(field) ? numberPattern.source : undefined}
-                  minLength={field === 'password' ? 6 : undefined}
+                  minLength={field === 'password' && !(modulo === 'usuario' && editing !== 'new') ? 6 : undefined}
                   autoComplete={field === 'correo' ? 'email' : field === 'telefono' ? 'tel' : undefined}
                   placeholder={field === 'direccion' ? 'Ej.: Bogotá' : field === 'password' ? 'Mínimo 6 caracteres' : undefined}
                   value={dateTimeFields.has(field) ? toDateTimeInput(form[field]) : moneyFields.has(field) ? formatMoneyInput(form[field]) : field === 'telefono' ? String(form[field] ?? '').replace(/\D/g, '') : form[field] ?? ''}
